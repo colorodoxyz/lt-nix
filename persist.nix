@@ -35,9 +35,10 @@
         ".config/spotify-player"
         ".config/syncthing"
         ".config/keepassxc"
-        ".config/.mozilla"
+        ".config/mozilla"
 
         ".cache/spotify-player"
+        ".cache/mozilla"
         ".cache/keepassxc"
         ".cache/nvim"
         ".cache/orca-slicer"

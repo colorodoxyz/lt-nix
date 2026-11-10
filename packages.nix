@@ -20,7 +20,8 @@
     zoom-us
     gnupg
     freecad
-    deluge
+    qbittorrent
+    #deluge
     xwayland
     swaybg
     waybar
