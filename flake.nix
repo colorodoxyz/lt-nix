@@ -3,7 +3,7 @@
 
   inputs = {
     nixpkgs = {
-      url = "github:nixos/nixpkgs?ref=nixos-26.05";
+      url = "github:nixos/nixpkgs?ref=nixos-26.11";
     };
 
     nixpkgs-unstable = {
@@ -16,7 +16,7 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     cc = {
@@ -77,7 +77,6 @@
           }
           (import ./overlays.nix {
             inherit cc rustlings-nix;
-            inherit (specialArgs) pkgs-unstable;
           })
         ];
       };

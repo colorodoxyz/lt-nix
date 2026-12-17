@@ -9,9 +9,11 @@
     inconsolata
     iosevka
     font-awesome
+    nerd-fonts._0xproto
   ];
 
   environment.systemPackages = with pkgs; [
+    stylua
     rustlings
     claude-code
     lftp
