@@ -7,7 +7,6 @@
   nixpkgs.overlays = [
     cc.overlays.default
     opencode.overlays.default
-    /*
     (final: prev: let
       hashes =
         prev.lib.recursiveUpdate
@@ -24,7 +23,6 @@
         desktopHashes = hashes.desktop;
       };
     })
-    */
     rustlings-nix.overlays.default
   ];
 }
