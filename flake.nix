@@ -20,8 +20,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     cc = {
-      url = "github:ryoppippi/nix-claude-code";
+      url = "github:sadjow/claude-code-nix";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    opencode = {
+      url = "github:anomalyco/opencode";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
     impermanence = {
@@ -42,6 +46,7 @@
     impermanence,
     home-manager,
     cc,
+    opencode,
     ...
   }: {
     nixosConfigurations = {
@@ -76,7 +81,7 @@
             # import ./home.nix;
           }
           (import ./overlays.nix {
-            inherit cc rustlings-nix;
+            inherit cc opencode rustlings-nix;
           })
         ];
       };

@@ -23,6 +23,7 @@
     with pkgs;
       [
         claude-code
+        opencode
         stylua
         rustlings
         lftp
