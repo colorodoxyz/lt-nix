@@ -1,41 +1,41 @@
 local menu = "fuzzel"
 hl.curve("myBezier", { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.05 } } })
 hl.animation({
-    leaf = "windows",
-    enabled = true,
-    speed = 7,
-    bezier = "myBezier",
+	leaf = "windows",
+	enabled = true,
+	speed = 7,
+	bezier = "myBezier",
 })
 hl.animation({
-    leaf = "windowsOut",
-    enabled = true,
-    speed = 7,
-    bezier = "default",
-    style = "popin 80%",
+	leaf = "windowsOut",
+	enabled = true,
+	speed = 7,
+	bezier = "default",
+	style = "popin 80%",
 })
 hl.animation({
-    leaf = "border",
-    enabled = true,
-    speed = 10,
-    bezier = "default",
+	leaf = "border",
+	enabled = true,
+	speed = 10,
+	bezier = "default",
 })
 hl.animation({
-    leaf = "borderangle",
-    enabled = true,
-    speed = 8,
-    bezier = "default",
+	leaf = "borderangle",
+	enabled = true,
+	speed = 8,
+	bezier = "default",
 })
 hl.animation({
-    leaf = "fade",
-    enabled = true,
-    speed = 7,
-    bezier = "default",
+	leaf = "fade",
+	enabled = true,
+	speed = 7,
+	bezier = "default",
 })
 hl.animation({
-    leaf = "workspaces",
-    enabled = true,
-    speed = 6,
-    bezier = "default",
+	leaf = "workspaces",
+	enabled = true,
+	speed = 6,
+	bezier = "default",
 })
 
 hl.bind("SUPER + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
@@ -57,12 +57,13 @@ hl.bind("SUPER + SHIFT + D", hl.dsp.workspace.toggle_special("Discord"))
 hl.bind("SUPER + SHIFT + Z", hl.dsp.workspace.toggle_special("Spotify"))
 hl.bind("SUPER + PRINT", hl.dsp.exec_cmd("hyprshot -m window"))
 hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot -m output"))
+hl.bind("SUPER + CTRL + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind("SUPER + SHIFT + PRINT", hl.dsp.exec_cmd("hyprshot -m region"))
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"))
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"))
 for i = 1, 10 do
-    hl.bind("SUPER + " .. i % 10, hl.dsp.focus({ workspace = i }))
-    hl.bind("SUPER + SHIFT + " .. i % 10, hl.dsp.window.move({ workspace = i }))
+	hl.bind("SUPER + " .. i % 10, hl.dsp.focus({ workspace = i }))
+	hl.bind("SUPER + SHIFT + " .. i % 10, hl.dsp.window.move({ workspace = i }))
 end
 
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_SINK@ 5%-"), { repeating = true })
@@ -87,66 +88,66 @@ hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("pkill clipse || kitty --class clipse -
 hl.bind("SUPER + X", hl.dsp.exec_cmd("pkill pavucontrol || pavucontrol"), { release = true })
 
 hl.monitor({
-    output = "",
-    mode = "highres",
-    position = "auto",
-    scale = "1",
+	output = "",
+	mode = "highres",
+	position = "auto",
+	scale = "1",
 })
 
 hl.config({
-    animations = {
-        enabled = false,
-    },
-    binds = {
-        pass_mouse_when_bound = true,
-    },
-    decoration = {
-        blur = {
-            enabled = true,
-            passes = 1,
-            size = 3,
-            vibrancy = 0.169600,
-        },
-        active_opacity = 1.000000,
-        inactive_opacity = 1.000000,
-        rounding = 10,
-    },
-    dwindle = {
-        preserve_split = true,
-    },
-    ecosystem = {
-        no_update_news = true,
-    },
-    general = {
-        allow_tearing = false,
-        border_size = 1,
-        col = {
-            active_border = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
-            inactive_border = "rgba(595959aa)",
-        },
-        gaps_in = 0,
-        gaps_out = 0,
-        resize_on_border = false,
-    },
-    input = {
-        touchpad = {
-            drag_3fg = 1,
-            natural_scroll = true,
-        },
-        follow_mouse = 1,
-        kb_layout = "us",
-        sensitivity = 0,
-    },
-    master = {
-        new_status = "master",
-    },
-    misc = {
-        disable_hyprland_logo = true,
-        force_default_wallpaper = 2,
-    },
-    xwayland = {
-        force_zero_scaling = true,
-    },
+	animations = {
+		enabled = false,
+	},
+	binds = {
+		pass_mouse_when_bound = true,
+	},
+	decoration = {
+		blur = {
+			enabled = true,
+			passes = 1,
+			size = 3,
+			vibrancy = 0.169600,
+		},
+		active_opacity = 1.000000,
+		inactive_opacity = 1.000000,
+		rounding = 10,
+	},
+	dwindle = {
+		preserve_split = true,
+	},
+	ecosystem = {
+		no_update_news = true,
+	},
+	general = {
+		allow_tearing = false,
+		border_size = 1,
+		col = {
+			active_border = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
+			inactive_border = "rgba(595959aa)",
+		},
+		gaps_in = 0,
+		gaps_out = 0,
+		resize_on_border = false,
+	},
+	input = {
+		touchpad = {
+			drag_3fg = 1,
+			natural_scroll = true,
+		},
+		follow_mouse = 1,
+		kb_layout = "us",
+		sensitivity = 0,
+	},
+	master = {
+		new_status = "master",
+	},
+	misc = {
+		disable_hyprland_logo = true,
+		force_default_wallpaper = 2,
+	},
+	xwayland = {
+		force_zero_scaling = true,
+	},
 })
 
 hl.window_rule({ match = { class = "^[Ss]ignal$" }, workspace = "special:Signal silent" })
@@ -154,11 +155,11 @@ hl.window_rule({ match = { class = "^[Dd]iscord$" }, workspace = "special:Discor
 hl.window_rule({ match = { class = "^spotify$" }, workspace = "special:Spotify silent" })
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("clipse -listen")
-    hl.exec_cmd("hypridle")
-    hl.exec_cmd("swaybg -i /nix/persist/bonsai/home-manager/dbbg.png")
-    hl.exec_cmd("waybar")
-    hl.exec_cmd("signal-desktop --enable-features=UseOzonePlatform --ozone-platform=x11")
-    hl.exec_cmd("discord --enable-features=UseOzonePlatform --ozone-platform=x11")
-    hl.exec_cmd("kitty --class spotify spotify_player")
+	hl.exec_cmd("clipse -listen")
+	hl.exec_cmd("hypridle")
+	hl.exec_cmd("swaybg -i /nix/persist/bonsai/home-manager/dbbg.png")
+	hl.exec_cmd("waybar")
+	hl.exec_cmd("signal-desktop --enable-features=UseOzonePlatform --ozone-platform=x11")
+	hl.exec_cmd("discord --enable-features=UseOzonePlatform --ozone-platform=x11")
+	hl.exec_cmd("kitty --class spotify spotify_player")
 end)
