@@ -135,11 +135,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1798681806,
-        "narHash": "sha256-q+lBKsKz0ZdEh98oFjIGLscXRo0WguRwijjsF7VhGIs=",
+        "lastModified": 1798687305,
+        "narHash": "sha256-BhU7kEVUU5MANhSMaevM7nfT1MRDz21XNR/iLTw7i6I=",
         "owner": "anomalyco",
         "repo": "opencode",
-        "rev": "a3e3b9a3b55d20cc479f99643f3ddaebfc688fb9",
+        "rev": "6208e25094c57e32fe6e796e2cce1a9d94a9d461",
         "type": "github"
       },
       "original": {
@@ -150,11 +150,11 @@
     },
     "piss": {
       "locked": {
-        "lastModified": 1794297245,
-        "narHash": "sha256-RS+Bvb+x6pn5CUBYrWStprsRurN2x/EC1wYc+wGBkO4=",
+        "lastModified": 1798684019,
+        "narHash": "sha256-nRyhAdlI2v/j4yr/ia/Btil3eygAhnqB2RXNdkEfKXM=",
         "ref": "refs/heads/master",
-        "rev": "a8786c9d2fb0eea6f8ae54f5ef6eeb3639b7308c",
-        "revCount": 15,
+        "rev": "018ba6669e4c9cf432cda93e0c2345d23cd4e1eb",
+        "revCount": 16,
         "type": "git",
         "url": "file:/nix/persist/bonsai/chumbawumba"
       },

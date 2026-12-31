@@ -75,7 +75,7 @@
     #pulseaudio.enable = true;
   };
 
-  users.mutableUsers = true;
+  users.mutableUsers = false;
 
   users.users = {
     root.initialHashedPassword = config.sops.secrets.tanjoubi.path; # config.sops.placeholder.tanjoubi;
