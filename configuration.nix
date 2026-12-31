@@ -10,7 +10,7 @@
     ./hardware-configuration.nix
     ./persist.nix
     ./packages.nix
-    #./sops.nix
+    ./sops.nix
   ];
 
   # This will add each flake input as a registry
@@ -75,12 +75,12 @@
     #pulseaudio.enable = true;
   };
 
-  users.mutableUsers = false;
+  users.mutableUsers = true;
 
   users.users = {
-    root.initialHashedPassword = inputs.piss.tanjoubi;
+    root.initialHashedPassword = config.sops.secrets.tanjoubi.path; # config.sops.placeholder.tanjoubi;
     gromit = {
-      initialHashedPassword = inputs.piss.tanjoubi;
+      initialHashedPassword = config.sops.secrets.tanjoubi.path; # config.sops.placeholder.tanjoubi;
       extraGroups = [
         "wheel"
         "docker"
