@@ -83,7 +83,13 @@
                   imports = [
                     ./home-manager/home.nix
                     ./home-manager/waybar.nix
+                    ./home-manager/strix-client.nix
                   ];
+                  programs.strix-client = {
+                    host = "strix.tail7383a.ts.net";
+                    lemonadeKeyFile = "/run/secrets/lemonade_api_key";
+                    cogneePasswordFile = "/run/secrets/cognee_default_password";
+                  };
                 };
               };
               # import ./home.nix;
