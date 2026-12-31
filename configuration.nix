@@ -4,22 +4,27 @@
   lib,
   config,
   ...
-}: {
+}:
+{
   imports = [
     ./hardware-configuration.nix
     ./persist.nix
     ./packages.nix
+    #./sops.nix
   ];
 
   # This will add each flake input as a registry
   # To make nix3 commands consistent with your flake
-  nix.registry = (lib.mapAttrs (_: flake: {inherit flake;})) ((lib.filterAttrs (_: lib.isType "flake")) inputs);
+  nix.registry = (lib.mapAttrs (_: flake: { inherit flake; })) (
+    (lib.filterAttrs (_: lib.isType "flake")) inputs
+  );
 
   # This will additionally add your inputs to the system's legacy channels
   # Making legacy nix commands consistent as well, awesome!
-  nix.nixPath = ["/etc/nix/path"];
+  nix.nixPath = [ "/etc/nix/path" ];
 
   nixpkgs.config.allowUnfree = true;
+  nixpkgs.config.permittedInsecurePackages = [ "python3.14-ecdsa-0.19.2" ];
 
   environment = {
     variables = {
@@ -29,18 +34,15 @@
       TERMINAL = "kitty";
       HYPRSHOT_DIR = "/home/gromit/screenshots/";
     };
-    etc =
-      lib.mapAttrs'
-      (name: value: {
-        name = "nix/path/${name}";
-        value.source = value.flake;
-      })
-      config.nix.registry;
+    etc = lib.mapAttrs' (name: value: {
+      name = "nix/path/${name}";
+      value.source = value.flake;
+    }) config.nix.registry;
   };
 
   nix.gc.automatic = true;
   nix.settings = {
-    experimental-features = ["nix-command flakes"];
+    experimental-features = [ "nix-command flakes" ];
     auto-optimise-store = true;
   };
 
@@ -79,7 +81,12 @@
     root.initialHashedPassword = inputs.piss.tanjoubi;
     gromit = {
       initialHashedPassword = inputs.piss.tanjoubi;
-      extraGroups = ["wheel" "docker" "networkmanager" "dialout"];
+      extraGroups = [
+        "wheel"
+        "docker"
+        "networkmanager"
+        "dialout"
+      ];
       isNormalUser = true;
       shell = pkgs.zsh;
     };
@@ -88,30 +95,6 @@
   programs = {
     zsh = {
       enable = true;
-      shellAliases = {
-        g = "git";
-        gs = "git status";
-        gc = "git commit -S";
-        gd = "git diff";
-        gb = "git branch";
-        gl = "git pull";
-        gu = "git push";
-        ga = "git add";
-        gst = "git stage";
-        gcl = "git clone";
-        gw = "git worktree";
-        nv = "nvim";
-        gco = "git checkout";
-        la = "ls -lhA";
-        flakeup = "nix flake lock --update-input";
-        fixstore = "nix-store --repair --verify --check-contents";
-        nxrb = "nixos-rebuild switch --flake /nix/persist/bonsai#wumbo --sudo";
-        #snu = "sudo nix flake update";
-        treetrim = "cd /nix/persist/bonsai/";
-        workup = "cd /nix/persist/workspace/";
-        tailup = "sudo tailscale up --accept-routes";
-        piaUp = "sudo ~/manual-connections/run_setup.sh";
-      };
     };
     hyprland = {
       enable = true;
@@ -131,13 +114,6 @@
     tailscale.enable = true;
     spice-vdagentd.enable = true;
 
-    syncthing = {
-      enable = true;
-      user = "gromit";
-      dataDir = "/home/gromit/Documents";
-      configDir = "/home/gromit/.config/syncthing";
-    };
-
     avahi = {
       enable = true;
       nssmdns4 = true;
@@ -146,17 +122,17 @@
 
     printing = {
       enable = true;
-      drivers = [pkgs.brlaser];
+      drivers = [ pkgs.brlaser ];
     };
 
     xserver = {
       enable = true;
-      videoDrivers = ["amdgpu"];
+      videoDrivers = [ "amdgpu" ];
     };
   };
   systemd.services.restart-nm = {
-    wantedBy = ["suspend.target"];
-    partOf = ["suspend.target"];
+    wantedBy = [ "suspend.target" ];
+    partOf = [ "suspend.target" ];
     #script = "${pkgs.systemd}/bin/systemctl start NetworkManager";
   };
 

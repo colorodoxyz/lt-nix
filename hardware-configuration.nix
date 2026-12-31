@@ -6,39 +6,55 @@
   lib,
   modulesPath,
   ...
-}: {
+}:
+{
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
 
   boot = {
-    supportedFilesystems = ["ntfs" "nfs"];
+    supportedFilesystems = [
+      "ntfs"
+      "nfs"
+    ];
     initrd = {
-      availableKernelModules = ["nvme" "xhci_pci" "thunderbolt" "usb_storage" "sd_mod" "sdhci_pci"];
-      kernelModules = [];
+      availableKernelModules = [
+        "nvme"
+        "xhci_pci"
+        "thunderbolt"
+        "usb_storage"
+        "sd_mod"
+        "sdhci_pci"
+      ];
+      kernelModules = [ ];
     };
     loader = {
       systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
     };
-    kernelModules = ["amdgpu"];
-    extraModulePackages = [];
-    kernelParams = ["psmouse.synaptics_intertouch=0"];
+    kernelModules = [ "amdgpu" ];
+    extraModulePackages = [ ];
+    kernelParams = [ "psmouse.synaptics_intertouch=0" ];
   };
 
   hardware.graphics.enable32Bit = true;
   hardware.flipperzero.enable = true;
+  hardware.onlykey.enable = true;
 
   fileSystems."/" = {
     device = "none";
     fsType = "tmpfs";
-    options = ["defaults" "size=25%" "mode=755"];
+    options = [
+      "defaults"
+      "size=25%"
+      "mode=755"
+    ];
   };
 
   fileSystems."/boot" = {
     device = "/dev/disk/by-uuid/1562-DFAE";
     fsType = "vfat";
-    options = ["umask=0077"];
+    options = [ "umask=0077" ];
   };
 
   fileSystems."/nix" = {
@@ -46,18 +62,19 @@
     fsType = "ext4";
   };
 
-  boot.initrd.luks.devices."crypted".device = "/dev/disk/by-uuid/0c071ca3-61da-4dac-bac7-c2aef38dada1";
+  boot.initrd.luks.devices."crypted".device =
+    "/dev/disk/by-uuid/0c071ca3-61da-4dac-bac7-c2aef38dada1";
 
   fileSystems."/etc/nixos" = {
     device = "/nix/persist/etc/nixos";
     fsType = "none";
-    options = ["bind"];
+    options = [ "bind" ];
   };
 
   fileSystems."/var/log" = {
     device = "/nix/persist/var/log";
     fsType = "none";
-    options = ["bind"];
+    options = [ "bind" ];
   };
 
   swapDevices = [

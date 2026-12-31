@@ -4,6 +4,7 @@
     directories = [
       "/var/log"
       "/var/lib/systemd/coredump"
+      "/var/lib/sops-nix/"
       "/var/lib/bluetooth"
       "/var/lib/tailscale"
       "/var/lib/nixos"
@@ -21,19 +22,14 @@
         ".local/share/nvim"
 
         ".claude"
-
-        ".config/Code"
-        ".config/obsidian"
+        ".config/sops/age"
         ".config/OrcaSlicer"
         ".config/kitty"
         ".config/nvim"
-        ".config/element"
-        ".config/slack"
         ".config/Signal"
         ".config/discord"
         ".config/darktable"
         ".config/spotify-player"
-        ".config/syncthing"
         ".config/keepassxc"
         ".config/mozilla"
 
@@ -50,9 +46,7 @@
         "screenshots"
         "Downloads"
         "Documents"
-        "Sync"
         "manual-connections"
-        "vault"
       ];
       files = [
         ".claude.json"

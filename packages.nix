@@ -2,7 +2,8 @@
   pkgs,
   pkgs-unstable,
   ...
-}: {
+}:
+{
   fonts.packages = with pkgs; [
     fira-mono
     hack-font
@@ -12,102 +13,114 @@
     nerd-fonts._0xproto
   ];
 
-  environment.systemPackages = let
-    unstable-set = with pkgs-unstable; [
-      chromium
-      orca-slicer
-      firefox
-      discord
-    ];
-  in
-    with pkgs;
-      [
-        claude-code
-        opencode
-        stylua
-        rustlings
-        lftp
-        lua
-        luarocks
-        zoom-us
-        gnupg
-        freecad
-        qbittorrent
-        #deluge
-        xwayland
-        swaybg
-        waybar
-        exfat
-        mesa-demos
-        filezilla
-        brightnessctl
-        hypridle
-        hyprshot
-        wpa_supplicant_gui
-        wofi
-        gparted
-        gtk3
-        kdePackages.dolphin
-        vulkan-tools
-        mako
-        wl-clipboard
-        wl-clip-persist
-        clipse
-        blueman
-        wev
-        nix-tree
+  environment.systemPackages =
+    let
+      unstable-set = with pkgs-unstable; [
+        chromium
+        orca-slicer
+        firefox
+        discord
+      ];
+      lsp_and_formatters = with pkgs; [
+        markdownlint-cli
+        clang-tools
+        clang
+        gopls
+        zls
+        rustywind
+        rust-analyzer
+        ruff
+        prettier
         nil
-        halloy
-        wineWow64Packages.full
-        unrar
-        remarkable-mouse
-        parallel
-        dnglab
-        darktable
-        ranger
-        element-desktop
-        xournalpp
-        s5cmd
-        rclone
-        tor-browser
-        ranger
-        keepassxc
-        gzip
-        nodejs
-        gotop
-        libreoffice
-        tailscale
-        spotify-player
-        go
+        nixfmt
+      ];
+    in
+    with pkgs;
+    [
+      onlykey-cli
+      sops
+      age
+      calibre
+      tmux
+      claude-code
+      opencode
+      stylua
+      rustlings
+      lftp
+      lua
+      luarocks
+      zoom-us
+      gnupg
+      freecad
+      qbittorrent
+      xwayland
+      swaybg
+      waybar
+      exfat
+      mesa-demos
+      filezilla
+      brightnessctl
+      hypridle
+      hyprshot
+      wpa_supplicant_gui
+      wofi
+      gparted
+      gtk3
+      kdePackages.dolphin
+      vulkan-tools
+      mako
+      wl-clipboard
+      wl-clip-persist
+      clipse
+      blueman
+      wev
+      nix-tree
+      halloy
+      wineWow64Packages.full
+      unrar
+      remarkable-mouse
+      parallel
+      dnglab
+      darktable
+      ranger
+      tor-browser
+      ranger
+      gzip
+      nodejs
+      gotop
+      libreoffice
+      tailscale
+      spotify-player
+      go
 
-        rustc
-        clippy
-        cargo
-        #helvum
-        pavucontrol
+      rustc
+      clippy
+      cargo
 
-        lxappearance
-        steam
-        gcc
-        gdb
-        wireguard-tools
-        os-prober
-        wget
-        gitFull
-        obsidian
-        ripgrep
-        lsof
-        paprefs
-        vlc
-        efibootmgr
-        gnumake
-        qemu
-        jq
-        signal-desktop
-        awscli2
-        python3
-        poetry
-        unzip
-      ]
-      ++ unstable-set;
+      #helvum
+      pavucontrol
+      lxappearance
+      steam
+      gcc
+      gdb
+      wireguard-tools
+      os-prober
+      wget
+      gitFull
+      ripgrep
+      lsof
+      paprefs
+      vlc
+      efibootmgr
+      gnumake
+      qemu
+      jq
+      signal-desktop
+      awscli2
+      python3
+      poetry
+      unzip
+    ]
+    ++ lsp_and_formatters
+    ++ unstable-set;
 }

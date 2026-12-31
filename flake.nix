@@ -19,6 +19,11 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     cc = {
       url = "github:sadjow/claude-code-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -38,52 +43,56 @@
     piss.url = "git+file:/nix/persist/bonsai/chumbawumba";
   };
 
-  outputs = inputs @ {
-    nixpkgs,
-    nixpkgs-unstable,
-    rustlings-nix,
-    impermanence,
-    home-manager,
-    cc,
-    opencode,
-    ...
-  }: {
-    nixosConfigurations = {
-      wumbo = nixpkgs.lib.nixosSystem rec {
-        system = "x86_64-linux";
+  outputs =
+    inputs@{
+      nixpkgs,
+      nixpkgs-unstable,
+      rustlings-nix,
+      impermanence,
+      home-manager,
+      sops-nix,
+      cc,
+      opencode,
+      ...
+    }:
+    {
+      nixosConfigurations = {
+        wumbo = nixpkgs.lib.nixosSystem rec {
+          system = "x86_64-linux";
 
-        specialArgs = {
-          inherit inputs system;
+          specialArgs = {
+            inherit inputs system;
 
-          pkgs-unstable = import nixpkgs-unstable {
-            inherit system;
-            config.allowUnfree = true;
-          };
-        };
-
-        modules = [
-          impermanence.nixosModules.impermanence
-          ./configuration.nix
-          home-manager.nixosModules.home-manager
-          {
-            home-manager = {
-              backupFileExtension = "hm-backup";
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              users.gromit = {...}: {
-                imports = [
-                  ./home-manager/home.nix
-                  ./home-manager/waybar.nix
-                ];
-              };
+            pkgs-unstable = import nixpkgs-unstable {
+              inherit system;
+              config.allowUnfree = true;
             };
-            # import ./home.nix;
-          }
-          (import ./overlays.nix {
-            inherit cc opencode rustlings-nix;
-          })
-        ];
+          };
+
+          modules = [
+            sops-nix.nixosModules.sops
+            impermanence.nixosModules.impermanence
+            ./configuration.nix
+            home-manager.nixosModules.home-manager
+            {
+              home-manager = {
+                backupFileExtension = "hm-backup";
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                users.gromit = { ... }: {
+                  imports = [
+                    ./home-manager/home.nix
+                    ./home-manager/waybar.nix
+                  ];
+                };
+              };
+              # import ./home.nix;
+            }
+            (import ./overlays.nix {
+              inherit cc opencode rustlings-nix;
+            })
+          ];
+        };
       };
     };
-  };
 }

@@ -2,7 +2,8 @@
   pkgs,
   config,
   ...
-}: {
+}:
+{
   wayland.windowManager.hyprland = {
     enable = true;
     systemd.enable = false;
@@ -21,7 +22,7 @@
     file.".ssh/allowed_signers".text = ''
       spencer.liu.liu@gmail.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFYOC0HTedqrgULQ7WOhqwQ7OCapQk+q4ZLOE4knjSkW
     '';
-    sessionPath = ["~/.cargo/bin"];
+    sessionPath = [ "~/.cargo/bin" ];
   };
 
   services = {
@@ -158,6 +159,7 @@
       enable = true;
       nix-direnv.enable = true;
       enableZshIntegration = true;
+
     };
 
     zsh = {
@@ -166,7 +168,38 @@
       autosuggestion.enable = true;
       oh-my-zsh = {
         enable = true;
-        plugins = ["jj" "rust" "git" "git-lfs" "fzf"];
+        plugins = [
+          "jj"
+          "rust"
+          "git"
+          "git-lfs"
+          "fzf"
+        ];
+      };
+
+      shellAliases = {
+        g = "git";
+        gs = "git status";
+        gc = "git commit -S";
+        gd = "git diff";
+        gb = "git branch";
+        gl = "git pull";
+        gu = "git push";
+        ga = "git add";
+        gst = "git stage";
+        gcl = "git clone";
+        gw = "git worktree";
+        nv = "nvim";
+        gco = "git checkout";
+        la = "ls -lhA";
+        flakeup = "nix flake lock --update-input";
+        fixstore = "nix-store --repair --verify --check-contents";
+        nxrb = "nixos-rebuild switch --flake /nix/persist/bonsai#wumbo --sudo";
+        #snu = "sudo nix flake update";
+        treetrim = "cd /nix/persist/bonsai/";
+        workup = "cd /nix/persist/workspace/";
+        tailup = "sudo tailscale up --accept-routes";
+        piaUp = "sudo ~/manual-connections/run_setup.sh";
       };
     };
     jujutsu = {
